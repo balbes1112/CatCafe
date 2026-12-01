@@ -26,10 +26,15 @@ func main() {
 
 	fmt.Println("Успешное подключение к PostgreSQL!")
 
-	err = db.AutoMigrate(&domain.Cat{})
+	err = db.AutoMigrate(
+		&domain.Cat{},
+		&domain.Session{},
+		&domain.User{},
+		&domain.Booking{},
+	)
 	if err != nil {
-		log.Fatal("Ошибка создания таблицы: ", err)
+		log.Fatal("Ошибка создания таблиц: ", err)
 	}
 
-	fmt.Println("Таблица cats успешно создана!")
+	fmt.Println("Все таблицы успешно созданы!")
 }
