@@ -33,3 +33,7 @@ func (r *CatRepository) Get(ctx context.Context, id uint) (domain.Cat, error) {
 func (r *CatRepository) Create(ctx context.Context, cat *domain.Cat) error {
 	return r.DB.WithContext(ctx).Create(cat).Error
 }
+
+func (r *CatRepository) Update(ctx context.Context, cat *domain.Cat) error {
+	return r.DB.WithContext(ctx).Save(cat).Error
+}
