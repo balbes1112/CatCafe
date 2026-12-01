@@ -29,3 +29,7 @@ func (r *CatRepository) Get(ctx context.Context, id uint) (domain.Cat, error) {
 	err := r.DB.WithContext(ctx).First(&cat, id).Error
 	return cat, err
 }
+
+func (r *CatRepository) Create(ctx context.Context, cat *domain.Cat) error {
+	return r.DB.WithContext(ctx).Create(cat).Error
+}
