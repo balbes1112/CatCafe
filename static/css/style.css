@@ -617,3 +617,27 @@ main.container {
     resize: vertical;
     min-height: 80px;
 }
+/* Пустой список бронирований */
+
+.empty-bookings {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.empty-bookings img {
+    width: 280px;
+    max-width: 100%;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.empty-bookings h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.empty-bookings p {
+    color: var(--muted);
+}

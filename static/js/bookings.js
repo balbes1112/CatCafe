@@ -6,6 +6,8 @@ const profileContent = document.getElementById("profile-content");
 const bookingsList = document.getElementById("bookings-list");
 const bookingsMessage = document.getElementById("bookings-message");
 
+const emptyBookings = document.getElementById("empty-bookings");
+
 let profileRequest = 0;
 
 document.getElementById("profile-login").addEventListener("click", () => {
@@ -78,6 +80,7 @@ async function loadBookings(user, message = "") {
     const request = ++profileRequest;
 
     bookingsList.replaceChildren();
+    emptyBookings.hidden = true;
     showBookingMessage("");
 
     profileGuest.hidden = Boolean(user);
@@ -108,10 +111,8 @@ async function loadBookings(user, message = "") {
         }
 
         if (bookings.length === 0) {
-            showBookingMessage(
-                message || "У вас пока нет бронирований.",
-                message ? "success" : ""
-            );
+            emptyBookings.hidden = false;
+            showBookingMessage(message, message ? "success" : "");
             return;
         }
 
