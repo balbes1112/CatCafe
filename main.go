@@ -3,9 +3,12 @@ package main
 import (
 	"fmt"
 	"log"
+	"net/http"
 
 	"CatCafe/internal/database"
 	"CatCafe/internal/domain"
+	"CatCafe/internal/handlers"
+	"CatCafe/internal/repository"
 )
 
 func main() {
@@ -37,4 +40,16 @@ func main() {
 	}
 
 	fmt.Println("Все таблицы успешно созданы!")
+
+	catRepo := repository.NewCatRepository(db)
+	catHandler := handlers.NewCatHandler(catRepo)
+
+	mux := http.NewServeMux()
+
+	mux.HandleFunc("GET /cats", catHandler.List)
+	mux.HandleFunc("GET /cats/{id}", catHandler.Get)
+
+	fmt.Println("Сервер запущен на http://localhost:8080")
+
+	log.Fatal(http.ListenAndServe(":8080", mux))
 }
