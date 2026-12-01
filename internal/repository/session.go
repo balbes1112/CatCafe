@@ -40,3 +40,16 @@ func (r *SessionRepository) Create(ctx context.Context, session *domain.Session)
 func (r *SessionRepository) Update(ctx context.Context, session *domain.Session) error {
 	return r.DB.WithContext(ctx).Save(session).Error
 }
+
+func (r *SessionRepository) Delete(ctx context.Context, id uint) error {
+	result := r.DB.WithContext(ctx).Delete(&domain.Session{}, id)
+
+	if result.Error != nil {
+		return result.Error
+	}
+	if result.RowsAffected == 0 {
+		return gorm.ErrRecordNotFound
+	}
+
+	return nil
+}

@@ -59,6 +59,7 @@ func main() {
 	mux.HandleFunc("GET /sessions/{id}", sessionHandler.Get)
 	mux.HandleFunc("POST /sessions", sessionHandler.Create)
 	mux.HandleFunc("PATCH /sessions/{id}", sessionHandler.Update)
+	mux.HandleFunc("DELETE /sessions/{id}", sessionHandler.Delete)
 
 	fmt.Println("Сервер запущен на http://localhost:8080")
 
