@@ -5,6 +5,7 @@ import (
 	"log"
 
 	"CatCafe/internal/database"
+	"CatCafe/internal/domain"
 )
 
 func main() {
@@ -24,4 +25,11 @@ func main() {
 	}
 
 	fmt.Println("Успешное подключение к PostgreSQL!")
+
+	err = db.AutoMigrate(&domain.Cat{})
+	if err != nil {
+		log.Fatal("Ошибка создания таблицы: ", err)
+	}
+
+	fmt.Println("Таблица cats успешно создана!")
 }
