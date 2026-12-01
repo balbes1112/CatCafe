@@ -1,6 +1,7 @@
 package auth
 
 import (
+	"errors"
 	"strconv"
 	"time"
 
@@ -20,4 +21,34 @@ func GenerateToken(userID uint, secret []byte) (string, error) {
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
 
 	return token.SignedString(secret)
+}
+
+func ParseToken(tokenString string, secret []byte) (uint, error) {
+	claims := &jwt.RegisteredClaims{}
+
+	token, err := jwt.ParseWithClaims(
+		tokenString,
+		claims,
+		func(token *jwt.Token) (interface{}, error) {
+			return secret, nil
+		},
+		jwt.WithValidMethods([]string{"HS256"}),
+		jwt.WithIssuer("catcafe"),
+		jwt.WithExpirationRequired(),
+	)
+
+	if err != nil {
+		return 0, err
+	}
+
+	if !token.Valid {
+		return 0, errors.New("недействительный токен")
+	}
+
+	id, err := strconv.ParseUint(claims.Subject, 10, strconv.IntSize)
+	if err != nil || id == 0 {
+		return 0, errors.New("некорректный ID пользователя")
+	}
+
+	return uint(id), nil
 }
