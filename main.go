@@ -71,6 +71,7 @@ func main() {
 	mux.HandleFunc("DELETE /sessions/{id}", sessionHandler.Delete)
 
 	mux.HandleFunc("POST /auth/register", authHandler.Register)
+	mux.HandleFunc("POST /auth/login", authHandler.Login)
 
 	fmt.Println("Сервер запущен на http://localhost:8080")
 
