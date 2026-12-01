@@ -8,6 +8,13 @@ import (
 	"gorm.io/gorm"
 )
 
+const sessionColumns = `sessions.*,
+    (sessions.capacity - (
+        SELECT COUNT(*)
+        FROM bookings
+        WHERE bookings.session_id = sessions.id
+    )) AS available_places`
+
 type SessionRepository struct {
 	DB *gorm.DB
 }
@@ -20,6 +27,7 @@ func (r *SessionRepository) List(ctx context.Context) ([]domain.Session, error) 
 	var sessions []domain.Session
 
 	err := r.DB.WithContext(ctx).
+		Select(sessionColumns).
 		Order("starts_at ASC").
 		Find(&sessions).Error
 
@@ -29,12 +37,22 @@ func (r *SessionRepository) List(ctx context.Context) ([]domain.Session, error) 
 func (r *SessionRepository) Get(ctx context.Context, id uint) (domain.Session, error) {
 	var session domain.Session
 
-	err := r.DB.WithContext(ctx).First(&session, id).Error
+	err := r.DB.WithContext(ctx).
+		Select(sessionColumns).
+		First(&session, id).Error
+
 	return session, err
 }
 
 func (r *SessionRepository) Create(ctx context.Context, session *domain.Session) error {
-	return r.DB.WithContext(ctx).Create(session).Error
+	err := r.DB.WithContext(ctx).Create(session).Error
+	if err != nil {
+		return err
+	}
+
+	session.AvailablePlaces = int64(session.Capacity)
+
+	return nil
 }
 
 func (r *SessionRepository) Update(ctx context.Context, session *domain.Session) error {

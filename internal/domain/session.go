@@ -8,4 +8,5 @@ type Session struct {
 	DurationMinutes int       `gorm:"not null" json:"duration_minutes"`
 	Capacity        int       `gorm:"not null" json:"capacity"`
 	PriceRub        int       `gorm:"not null" json:"price_rub"`
+	AvailablePlaces int64     `gorm:"->;-:migration" json:"available_places"`
 }
