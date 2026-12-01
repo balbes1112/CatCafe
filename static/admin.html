@@ -116,9 +116,29 @@
         </section>
 
 
+
         <section class="card admin-section" id="admin-bookings" hidden>
-            <h2>Все бронирования</h2>
+            <div class="admin-section-header">
+                <h2>Все бронирования</h2>
+            </div>
+
+            <p class="page-message" id="admin-bookings-message" hidden></p>
+
+            <div class="table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                    <tr>
+                        <th>Номер бронирования</th>
+                        <th>Клиент</th>
+                        <th>Дата посещения</th>
+                        <th>Дата бронирования</th>
+                    </tr>
+                    </thead>
+                    <tbody id="admin-bookings-list"></tbody>
+                </table>
+            </div>
         </section>
+
     </section>
 </main>
 
@@ -258,6 +278,7 @@
 <script src="/js/auth.js" defer></script>
 <script src="/js/admin.js" defer></script>
 <script src="/js/admin-sessions.js" defer></script>
+<script src="/js/admin-bookings.js" defer></script>
 
 </body>
 </html>
