@@ -44,6 +44,9 @@ func main() {
 	catRepo := repository.NewCatRepository(db)
 	catHandler := handlers.NewCatHandler(catRepo)
 
+	sessionRepo := repository.NewSessionRepository(db)
+	sessionHandler := handlers.NewSessionHandler(sessionRepo)
+
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("GET /cats", catHandler.List)
@@ -51,6 +54,10 @@ func main() {
 	mux.HandleFunc("POST /cats", catHandler.Create)
 	mux.HandleFunc("PATCH /cats/{id}", catHandler.Update)
 	mux.HandleFunc("DELETE /cats/{id}", catHandler.Delete)
+
+	mux.HandleFunc("GET /sessions", sessionHandler.List)
+	mux.HandleFunc("GET /sessions/{id}", sessionHandler.Get)
+	mux.HandleFunc("POST /sessions", sessionHandler.Create)
 
 	fmt.Println("Сервер запущен на http://localhost:8080")
 
