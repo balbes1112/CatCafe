@@ -63,15 +63,15 @@ func main() {
 
 	mux.HandleFunc("GET /cats", catHandler.List)
 	mux.HandleFunc("GET /cats/{id}", catHandler.Get)
-	mux.HandleFunc("POST /cats", catHandler.Create)
-	mux.HandleFunc("PATCH /cats/{id}", catHandler.Update)
-	mux.HandleFunc("DELETE /cats/{id}", catHandler.Delete)
+	mux.HandleFunc("POST /cats", authMiddleware.RequireAdmin(catHandler.Create))
+	mux.HandleFunc("PATCH /cats/{id}", authMiddleware.RequireAdmin(catHandler.Update))
+	mux.HandleFunc("DELETE /cats/{id}", authMiddleware.RequireAdmin(catHandler.Delete))
 
 	mux.HandleFunc("GET /sessions", sessionHandler.List)
 	mux.HandleFunc("GET /sessions/{id}", sessionHandler.Get)
-	mux.HandleFunc("POST /sessions", sessionHandler.Create)
-	mux.HandleFunc("PATCH /sessions/{id}", sessionHandler.Update)
-	mux.HandleFunc("DELETE /sessions/{id}", sessionHandler.Delete)
+	mux.HandleFunc("POST /sessions", authMiddleware.RequireAdmin(sessionHandler.Create))
+	mux.HandleFunc("PATCH /sessions/{id}", authMiddleware.RequireAdmin(sessionHandler.Update))
+	mux.HandleFunc("DELETE /sessions/{id}", authMiddleware.RequireAdmin(sessionHandler.Delete))
 
 	mux.HandleFunc("POST /auth/register", authHandler.Register)
 	mux.HandleFunc("POST /auth/login", authHandler.Login)
