@@ -3,8 +3,10 @@ package handlers
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"strconv"
+	"strings"
 
 	"CatCafe/internal/domain"
 	"CatCafe/internal/repository"
@@ -53,5 +55,35 @@ func (h *CatHandler) Get(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(cat)
+}
+
+func (h *CatHandler) Create(w http.ResponseWriter, r *http.Request) {
+	var cat domain.Cat
+
+	decoder := json.NewDecoder(r.Body)
+	decoder.DisallowUnknownFields()
+
+	if err := decoder.Decode(&cat); err != nil {
+		http.Error(w, "Некорректные данные", http.StatusBadRequest)
+		return
+	}
+
+	cat.ID = 0
+	cat.Name = strings.TrimSpace(cat.Name)
+
+	if cat.Name == "" || cat.Age < 0 {
+		http.Error(w, "Проверьте кличку и возраст кота", http.StatusBadRequest)
+		return
+	}
+
+	if err := h.Repo.Create(r.Context(), &cat); err != nil {
+		http.Error(w, "Ошибка добавления кота", http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Location", fmt.Sprintf("/cats/%d", cat.ID))
+	w.WriteHeader(http.StatusCreated)
 	json.NewEncoder(w).Encode(cat)
 }
