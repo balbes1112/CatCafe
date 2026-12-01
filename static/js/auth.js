@@ -102,7 +102,12 @@ document.querySelector(".navigation").appendChild(adminLink);
 
 // Обновление шапки сайта
 
+let authenticatedUser = null;
+
+
 function updateAuthHeader(user) {
+    authenticatedUser = user;
+
     loginButton.hidden = Boolean(user);
     logoutButton.hidden = !user;
     currentUser.hidden = !user;
@@ -110,7 +115,12 @@ function updateAuthHeader(user) {
     currentUser.textContent = user ? user.username : "";
 
     adminLink.hidden = !user || user.role !== "admin";
+
+    document.dispatchEvent(new CustomEvent("auth-changed", {
+        detail: user
+    }));
 }
+
 
 // Регистрация и вход
 
