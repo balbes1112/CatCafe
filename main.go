@@ -59,6 +59,9 @@ func main() {
 
 	authMiddleware := middleware.NewAuthMiddleware(userRepo, []byte(secret))
 
+	bookingRepo := repository.NewBookingRepository(db)
+	bookingHandler := handlers.NewBookingHandler(bookingRepo)
+
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("GET /cats", catHandler.List)
@@ -77,6 +80,11 @@ func main() {
 	mux.HandleFunc("POST /auth/login", authHandler.Login)
 
 	mux.HandleFunc("GET /auth/me", authMiddleware.RequireUser(authHandler.Me))
+
+	mux.HandleFunc("POST /bookings", authMiddleware.RequireUser(bookingHandler.Create))
+	mux.HandleFunc("GET /bookings", authMiddleware.RequireUser(bookingHandler.ListMy))
+	mux.HandleFunc("DELETE /bookings/{id}", authMiddleware.RequireUser(bookingHandler.Delete))
+	mux.HandleFunc("GET /admin/bookings", authMiddleware.RequireAdmin(bookingHandler.ListAll))
 
 	fmt.Println("Сервер запущен на http://localhost:8080")
 
