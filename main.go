@@ -86,6 +86,8 @@ func main() {
 	mux.HandleFunc("DELETE /bookings/{id}", authMiddleware.RequireUser(bookingHandler.Delete))
 	mux.HandleFunc("GET /admin/bookings", authMiddleware.RequireAdmin(bookingHandler.ListAll))
 
+	mux.Handle("GET /", http.FileServer(http.Dir("static")))
+
 	fmt.Println("Сервер запущен на http://localhost:8080")
 
 	log.Fatal(http.ListenAndServe(":8080", mux))
