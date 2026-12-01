@@ -213,3 +213,108 @@ main.container {
     color: var(--muted);
     font-size: 14px;
 }
+
+/* Авторизация */
+
+[hidden] {
+    display: none !important;
+}
+
+.auth-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#current-user {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+/* Модальное окно */
+
+.auth-modal {
+    width: 420px;
+    max-width: calc(100% - 32px);
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 15px 50px rgba(73, 56, 62, 0.12);
+}
+
+.auth-modal::backdrop {
+    background: rgba(73, 56, 62, 0.35);
+}
+
+.auth-modal h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.modal-description {
+    margin: 8px 0 25px;
+    color: var(--muted);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--text);
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: var(--accent);
+}
+
+.auth-modal .button {
+    width: 100%;
+}
+
+.form-error {
+    color: #b34c65;
+    font-size: 14px;
+}
+
+.form-error:not(:empty) {
+    margin-bottom: 15px;
+}
+
+.auth-switch {
+    display: block;
+    margin: 20px auto 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--accent);
+    font-size: 14px;
+    cursor: pointer;
+}
