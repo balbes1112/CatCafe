@@ -101,3 +101,82 @@ func (h *SessionHandler) Create(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusCreated)
 	json.NewEncoder(w).Encode(session)
 }
+
+func (h *SessionHandler) Update(w http.ResponseWriter, r *http.Request) {
+	id, err := strconv.ParseUint(r.PathValue("id"), 10, 64)
+	if err != nil || id == 0 {
+		http.Error(w, "Некорректный ID", http.StatusBadRequest)
+		return
+	}
+
+	session, err := h.Repo.Get(r.Context(), uint(id))
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		http.Error(w, "Сеанс не найден", http.StatusNotFound)
+		return
+	}
+	if err != nil {
+		http.Error(w, "Ошибка получения сеанса", http.StatusInternalServerError)
+		return
+	}
+
+	var input struct {
+		StartsAt        *time.Time `json:"starts_at"`
+		DurationMinutes *int       `json:"duration_minutes"`
+		Capacity        *int       `json:"capacity"`
+		PriceRub        *int       `json:"price_rub"`
+	}
+
+	decoder := json.NewDecoder(r.Body)
+	decoder.DisallowUnknownFields()
+
+	if err := decoder.Decode(&input); err != nil {
+		http.Error(w, "Некорректные данные", http.StatusBadRequest)
+		return
+	}
+
+	if input.StartsAt == nil && input.DurationMinutes == nil &&
+		input.Capacity == nil && input.PriceRub == nil {
+		http.Error(w, "Нет полей для изменения", http.StatusBadRequest)
+		return
+	}
+
+	if input.StartsAt != nil {
+		if !input.StartsAt.After(time.Now()) {
+			http.Error(w, "Дата должна быть в будущем", http.StatusBadRequest)
+			return
+		}
+		session.StartsAt = *input.StartsAt
+	}
+
+	if input.DurationMinutes != nil {
+		if *input.DurationMinutes <= 0 {
+			http.Error(w, "Некорректная продолжительность", http.StatusBadRequest)
+			return
+		}
+		session.DurationMinutes = *input.DurationMinutes
+	}
+
+	if input.Capacity != nil {
+		if *input.Capacity <= 0 {
+			http.Error(w, "Количество мест должно быть больше нуля", http.StatusBadRequest)
+			return
+		}
+		session.Capacity = *input.Capacity
+	}
+
+	if input.PriceRub != nil {
+		if *input.PriceRub < 0 {
+			http.Error(w, "Стоимость не может быть отрицательной", http.StatusBadRequest)
+			return
+		}
+		session.PriceRub = *input.PriceRub
+	}
+
+	if err := h.Repo.Update(r.Context(), &session); err != nil {
+		http.Error(w, "Ошибка обновления сеанса", http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(session)
+}

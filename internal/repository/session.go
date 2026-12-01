@@ -36,3 +36,7 @@ func (r *SessionRepository) Get(ctx context.Context, id uint) (domain.Session, e
 func (r *SessionRepository) Create(ctx context.Context, session *domain.Session) error {
 	return r.DB.WithContext(ctx).Create(session).Error
 }
+
+func (r *SessionRepository) Update(ctx context.Context, session *domain.Session) error {
+	return r.DB.WithContext(ctx).Save(session).Error
+}
