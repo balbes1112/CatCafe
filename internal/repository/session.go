@@ -17,6 +17,7 @@ const sessionColumns = `sessions.*,
     )) AS available_places`
 
 var ErrCapacityTooSmall = errors.New("вместимость меньше количества бронирований")
+var ErrSessionHasBookings = errors.New("сеанс имеет бронирования")
 
 type SessionRepository struct {
 	DB *gorm.DB
@@ -95,14 +96,30 @@ func (r *SessionRepository) Update(ctx context.Context, session *domain.Session,
 }
 
 func (r *SessionRepository) Delete(ctx context.Context, id uint) error {
-	result := r.DB.WithContext(ctx).Delete(&domain.Session{}, id)
+	return r.DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		var session domain.Session
 
-	if result.Error != nil {
-		return result.Error
-	}
-	if result.RowsAffected == 0 {
-		return gorm.ErrRecordNotFound
-	}
+		err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).
+			First(&session, id).Error
 
-	return nil
+		if err != nil {
+			return err
+		}
+
+		var count int64
+
+		err = tx.Model(&domain.Booking{}).
+			Where("session_id = ?", id).
+			Count(&count).Error
+
+		if err != nil {
+			return err
+		}
+
+		if count > 0 {
+			return ErrSessionHasBookings
+		}
+
+		return tx.Delete(&session).Error
+	})
 }

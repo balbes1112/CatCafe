@@ -203,6 +203,11 @@ func (h *SessionHandler) Delete(w http.ResponseWriter, r *http.Request) {
 	}
 
 	err = h.Repo.Delete(r.Context(), uint(id))
+	if errors.Is(err, repository.ErrSessionHasBookings) ||
+		errors.Is(err, gorm.ErrForeignKeyViolated) {
+		http.Error(w, "Нельзя удалить сеанс с бронированиями", http.StatusConflict)
+		return
+	}
 	if errors.Is(err, gorm.ErrRecordNotFound) {
 		http.Error(w, "Сеанс не найден", http.StatusNotFound)
 		return
