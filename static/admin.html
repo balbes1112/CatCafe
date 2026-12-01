@@ -87,9 +87,34 @@
             </div>
         </section>
 
+
         <section class="card admin-section" id="admin-sessions" hidden>
-            <h2>Список сеансов</h2>
+            <div class="admin-section-header">
+                <h2>Список сеансов</h2>
+                <button class="button" id="add-session">
+                    Добавить сеанс
+                </button>
+            </div>
+
+            <p class="page-message" id="admin-sessions-message" hidden></p>
+
+            <div class="table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                    <tr>
+                        <th>Дата и время</th>
+                        <th>Продолжительность</th>
+                        <th>Вместимость</th>
+                        <th>Свободные места</th>
+                        <th>Стоимость</th>
+                        <th>Действия</th>
+                    </tr>
+                    </thead>
+                    <tbody id="admin-sessions-list"></tbody>
+                </table>
+            </div>
         </section>
+
 
         <section class="card admin-section" id="admin-bookings" hidden>
             <h2>Все бронирования</h2>
@@ -186,6 +211,43 @@
         </div>
 
         <p class="form-error" id="cat-form-error"></p>
+
+        <button type="submit" class="button">
+            Сохранить
+        </button>
+    </form>
+</dialog>
+
+<dialog class="auth-modal" id="session-modal">
+    <button type="button" class="modal-close" id="session-modal-close"
+            aria-label="Закрыть">
+        &times;
+    </button>
+
+    <h2 id="session-modal-title">Добавление сеанса</h2>
+
+    <form id="session-form">
+        <div class="form-group">
+            <label for="session-start">Дата и время начала</label>
+            <input type="datetime-local" id="session-start" required>
+        </div>
+
+        <div class="form-group">
+            <label for="session-duration">Продолжительность (мин.)</label>
+            <input type="number" id="session-duration" min="1" required>
+        </div>
+
+        <div class="form-group">
+            <label for="session-capacity">Количество мест</label>
+            <input type="number" id="session-capacity" min="1" required>
+        </div>
+
+        <div class="form-group">
+            <label for="session-price">Стоимость (руб.)</label>
+            <input type="number" id="session-price" min="0" required>
+        </div>
+
+        <p class="form-error" id="session-form-error"></p>
 
         <button type="submit" class="button">
             Сохранить
