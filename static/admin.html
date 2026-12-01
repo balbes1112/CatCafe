@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КотоКафе - Админ-панель</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-content">
+        <a href="/static" class="logo">КотоКафе</a>
+
+        <nav class="navigation">
+            <a href="/static">Главная</a>
+            <a href="/cats.html">Наши котики</a>
+            <a href="/sessions.html">Посещение</a>
+            <a href="/profile.html">Мой кабинет</a>
+        </nav>
+
+        <div class="auth-actions">
+            <span id="current-user" hidden></span>
+
+            <button class="button button-outline" id="login-button">
+                Войти
+            </button>
+
+            <button class="button button-outline" id="logout-button" hidden>
+                Выйти
+            </button>
+        </div>
+    </div>
+</header>
+
+
+
+
+<main class="container">
+    <section class="page-heading">
+        <h1>Панель администратора</h1>
+        <p>Управление данными КотоКафе.</p>
+    </section>
+
+    <section class="card" id="admin-denied" hidden>
+        <h2>Доступ ограничен</h2>
+        <p>Панель доступна только администраторам.</p>
+    </section>
+
+    <section id="admin-content" hidden>
+        <div class="admin-tabs">
+            <button class="admin-tab active" data-tab="cats">
+                Котики
+            </button>
+            <button class="admin-tab" data-tab="sessions">
+                Сеансы
+            </button>
+            <button class="admin-tab" data-tab="bookings">
+                Бронирования
+            </button>
+        </div>
+
+        <section class="card admin-section" id="admin-cats">
+            <div class="admin-section-header">
+                <h2>Список котиков</h2>
+                <button class="button" id="add-cat">
+                    Добавить котика
+                </button>
+            </div>
+
+            <p class="page-message" id="admin-cats-message"></p>
+
+            <div class="table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                    <tr>
+                        <th>Кличка</th>
+                        <th>Возраст</th>
+                        <th>Порода</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                    </thead>
+                    <tbody id="admin-cats-list"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card admin-section" id="admin-sessions" hidden>
+            <h2>Список сеансов</h2>
+        </section>
+
+        <section class="card admin-section" id="admin-bookings" hidden>
+            <h2>Все бронирования</h2>
+        </section>
+    </section>
+</main>
+
+
+
+
+<footer class="footer">
+    <div class="container footer-content">КотоКафе. Место для хорошего настроения.</div>
+</footer>
+
+
+<dialog class="auth-modal" id="auth-modal">
+    <button type="button" class="modal-close" id="modal-close"
+            aria-label="Закрыть">
+        &times;
+    </button>
+
+    <h2 id="auth-title">Вход</h2>
+
+    <p class="modal-description">
+        Добро пожаловать в КотоКафе!
+    </p>
+
+    <form id="auth-form">
+        <div class="form-group">
+            <label for="username">Логин</label>
+            <input type="text" id="username"
+                   placeholder="Введите логин"
+                   autocomplete="username" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Пароль</label>
+            <input type="password" id="password"
+                   placeholder="Введите пароль"
+                   autocomplete="current-password" required>
+        </div>
+
+        <p class="form-error" id="auth-error"></p>
+
+        <button type="submit" class="button" id="auth-submit">
+            Войти
+        </button>
+    </form>
+
+    <button type="button" class="auth-switch" id="auth-switch">
+        Нет аккаунта? Зарегистрироваться
+    </button>
+</dialog>
+
+<dialog class="auth-modal" id="cat-modal">
+    <button type="button" class="modal-close" id="cat-modal-close">
+        &times;
+    </button>
+
+    <h2 id="cat-modal-title">Добавление котика</h2>
+
+    <form id="cat-form">
+        <div class="form-group">
+            <label for="cat-name">Кличка</label>
+            <input type="text" id="cat-name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="cat-age">Возраст</label>
+            <input type="number" id="cat-age" min="0" required>
+        </div>
+
+        <div class="form-group">
+            <label for="cat-breed">Порода</label>
+            <input type="text" id="cat-breed">
+        </div>
+
+        <div class="form-group">
+            <label for="cat-description">Описание</label>
+            <textarea id="cat-description"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="cat-photo">Ссылка на фотографию</label>
+            <input type="text" id="cat-photo">
+        </div>
+
+        <div class="form-group">
+            <label for="cat-available">Статус</label>
+            <select id="cat-available">
+                <option value="true">Ждёт гостей</option>
+                <option value="false">Отдыхает</option>
+            </select>
+        </div>
+
+        <p class="form-error" id="cat-form-error"></p>
+
+        <button type="submit" class="button">
+            Сохранить
+        </button>
+    </form>
+</dialog>
+
+<script src="/js/auth.js" defer></script>
+<script src="/js/admin.js" defer></script>
+
+</body>
+</html>
