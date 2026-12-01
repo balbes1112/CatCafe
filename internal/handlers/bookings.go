@@ -1,14 +1,14 @@
 package handlers
 
 import (
+	"CatCafe/internal/domain"
+	"CatCafe/internal/middleware"
+	"CatCafe/internal/repository"
 	"encoding/json"
 	"errors"
 	"net/http"
 	"strconv"
-
-	"CatCafe/internal/domain"
-	"CatCafe/internal/middleware"
-	"CatCafe/internal/repository"
+	"time"
 
 	"gorm.io/gorm"
 )
@@ -100,12 +100,28 @@ func (h *BookingHandler) ListAll(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if bookings == nil {
-		bookings = []domain.Booking{}
+	type BookingResponse struct {
+		ID        uint      `json:"id"`
+		Username  string    `json:"username"`
+		SessionID uint      `json:"session_id"`
+		StartsAt  time.Time `json:"starts_at"`
+		CreatedAt time.Time `json:"created_at"`
+	}
+
+	result := make([]BookingResponse, 0, len(bookings))
+
+	for _, booking := range bookings {
+		result = append(result, BookingResponse{
+			ID:        booking.ID,
+			Username:  booking.User.Username,
+			SessionID: booking.SessionID,
+			StartsAt:  booking.Session.StartsAt,
+			CreatedAt: booking.CreatedAt,
+		})
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(bookings)
+	json.NewEncoder(w).Encode(result)
 }
 
 func (h *BookingHandler) Delete(w http.ResponseWriter, r *http.Request) {

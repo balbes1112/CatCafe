@@ -88,6 +88,8 @@ func (r *BookingRepository) List(ctx context.Context) ([]domain.Booking, error) 
 	var bookings []domain.Booking
 
 	err := r.DB.WithContext(ctx).
+		Preload("User").
+		Preload("Session").
 		Order("created_at DESC").
 		Find(&bookings).Error
 
