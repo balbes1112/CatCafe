@@ -1,6 +1,7 @@
 package main
 
 import (
+	"CatCafe/internal/middleware"
 	"fmt"
 	"log"
 	"net/http"
@@ -56,6 +57,8 @@ func main() {
 	userRepo := repository.NewUserRepository(db)
 	authHandler := handlers.NewAuthHandler(userRepo, []byte(secret))
 
+	authMiddleware := middleware.NewAuthMiddleware(userRepo, []byte(secret))
+
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("GET /cats", catHandler.List)
@@ -72,6 +75,8 @@ func main() {
 
 	mux.HandleFunc("POST /auth/register", authHandler.Register)
 	mux.HandleFunc("POST /auth/login", authHandler.Login)
+
+	mux.HandleFunc("GET /auth/me", authMiddleware.RequireUser(authHandler.Me))
 
 	fmt.Println("Сервер запущен на http://localhost:8080")
 
