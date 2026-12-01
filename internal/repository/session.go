@@ -1,0 +1,38 @@
+package repository
+
+import (
+	"context"
+
+	"CatCafe/internal/domain"
+
+	"gorm.io/gorm"
+)
+
+type SessionRepository struct {
+	DB *gorm.DB
+}
+
+func NewSessionRepository(db *gorm.DB) *SessionRepository {
+	return &SessionRepository{DB: db}
+}
+
+func (r *SessionRepository) List(ctx context.Context) ([]domain.Session, error) {
+	var sessions []domain.Session
+
+	err := r.DB.WithContext(ctx).
+		Order("starts_at ASC").
+		Find(&sessions).Error
+
+	return sessions, err
+}
+
+func (r *SessionRepository) Get(ctx context.Context, id uint) (domain.Session, error) {
+	var session domain.Session
+
+	err := r.DB.WithContext(ctx).First(&session, id).Error
+	return session, err
+}
+
+func (r *SessionRepository) Create(ctx context.Context, session *domain.Session) error {
+	return r.DB.WithContext(ctx).Create(session).Error
+}
