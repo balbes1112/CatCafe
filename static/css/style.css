@@ -318,3 +318,106 @@ main.container {
     font-size: 14px;
     cursor: pointer;
 }
+
+/* Заголовки страниц */
+
+.page-heading {
+    margin-bottom: 30px;
+}
+
+.page-heading h1 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.page-heading p {
+    color: var(--muted);
+}
+
+.page-message {
+    color: var(--muted);
+    padding: 20px 0;
+}
+
+/* Карточки котиков */
+
+.cats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.cat-card {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.cat-photo {
+    height: 260px;
+    background: var(--pink-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+}
+
+.cat-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cat-info {
+    padding: 25px;
+}
+
+.cat-info h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+.cat-details {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.cat-description {
+    margin-bottom: 20px;
+}
+
+.cat-status {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    background: var(--pink-light);
+    color: var(--accent);
+}
+
+.cat-status.unavailable {
+    background: #f0edef;
+    color: var(--muted);
+}
+
+@media (max-width: 900px) {
+    .cats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .cats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading h1 {
+        font-size: 34px;
+    }
+}
