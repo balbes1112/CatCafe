@@ -50,6 +50,7 @@ func main() {
 	mux.HandleFunc("GET /cats/{id}", catHandler.Get)
 	mux.HandleFunc("POST /cats", catHandler.Create)
 	mux.HandleFunc("PATCH /cats/{id}", catHandler.Update)
+	mux.HandleFunc("DELETE /cats/{id}", catHandler.Delete)
 
 	fmt.Println("Сервер запущен на http://localhost:8080")
 

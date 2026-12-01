@@ -37,3 +37,16 @@ func (r *CatRepository) Create(ctx context.Context, cat *domain.Cat) error {
 func (r *CatRepository) Update(ctx context.Context, cat *domain.Cat) error {
 	return r.DB.WithContext(ctx).Save(cat).Error
 }
+
+func (r *CatRepository) Delete(ctx context.Context, id uint) error {
+	result := r.DB.WithContext(ctx).Delete(&domain.Cat{}, id)
+
+	if result.Error != nil {
+		return result.Error
+	}
+	if result.RowsAffected == 0 {
+		return gorm.ErrRecordNotFound
+	}
+
+	return nil
+}
