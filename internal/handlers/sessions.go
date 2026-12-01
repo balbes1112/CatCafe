@@ -140,12 +140,14 @@ func (h *SessionHandler) Update(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	changes := make(map[string]interface{})
+
 	if input.StartsAt != nil {
 		if !input.StartsAt.After(time.Now()) {
 			http.Error(w, "Дата должна быть в будущем", http.StatusBadRequest)
 			return
 		}
-		session.StartsAt = *input.StartsAt
+		changes["starts_at"] = *input.StartsAt
 	}
 
 	if input.DurationMinutes != nil {
@@ -153,7 +155,7 @@ func (h *SessionHandler) Update(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "Некорректная продолжительность", http.StatusBadRequest)
 			return
 		}
-		session.DurationMinutes = *input.DurationMinutes
+		changes["duration_minutes"] = *input.DurationMinutes
 	}
 
 	if input.Capacity != nil {
@@ -161,7 +163,7 @@ func (h *SessionHandler) Update(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "Количество мест должно быть больше нуля", http.StatusBadRequest)
 			return
 		}
-		session.Capacity = *input.Capacity
+		changes["capacity"] = *input.Capacity
 	}
 
 	if input.PriceRub != nil {
@@ -169,10 +171,22 @@ func (h *SessionHandler) Update(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "Стоимость не может быть отрицательной", http.StatusBadRequest)
 			return
 		}
-		session.PriceRub = *input.PriceRub
+		changes["price_rub"] = *input.PriceRub
 	}
 
-	if err := h.Repo.Update(r.Context(), &session); err != nil {
+	err = h.Repo.Update(r.Context(), &session, changes)
+
+	if errors.Is(err, repository.ErrCapacityTooSmall) {
+		http.Error(w, "Вместимость меньше количества бронирований", http.StatusConflict)
+		return
+	}
+
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		http.Error(w, "Сеанс не найден", http.StatusNotFound)
+		return
+	}
+
+	if err != nil {
 		http.Error(w, "Ошибка обновления сеанса", http.StatusInternalServerError)
 		return
 	}

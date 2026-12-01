@@ -1,11 +1,12 @@
 package repository
 
 import (
-	"context"
-
 	"CatCafe/internal/domain"
+	"context"
+	"errors"
 
 	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 )
 
 const sessionColumns = `sessions.*,
@@ -14,6 +15,8 @@ const sessionColumns = `sessions.*,
         FROM bookings
         WHERE bookings.session_id = sessions.id
     )) AS available_places`
+
+var ErrCapacityTooSmall = errors.New("вместимость меньше количества бронирований")
 
 type SessionRepository struct {
 	DB *gorm.DB
@@ -55,8 +58,40 @@ func (r *SessionRepository) Create(ctx context.Context, session *domain.Session)
 	return nil
 }
 
-func (r *SessionRepository) Update(ctx context.Context, session *domain.Session) error {
-	return r.DB.WithContext(ctx).Save(session).Error
+func (r *SessionRepository) Update(ctx context.Context, session *domain.Session, changes map[string]interface{}) error {
+	return r.DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		var current domain.Session
+
+		err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).
+			First(&current, session.ID).Error
+
+		if err != nil {
+			return err
+		}
+
+		var count int64
+
+		err = tx.Model(&domain.Booking{}).
+			Where("session_id = ?", session.ID).
+			Count(&count).Error
+
+		if err != nil {
+			return err
+		}
+
+		if capacity, ok := changes["capacity"].(int); ok {
+			if int64(capacity) < count {
+				return ErrCapacityTooSmall
+			}
+		}
+
+		if err := tx.Model(&current).Updates(changes).Error; err != nil {
+			return err
+		}
+
+		return tx.Select(sessionColumns).
+			First(session, current.ID).Error
+	})
 }
 
 func (r *SessionRepository) Delete(ctx context.Context, id uint) error {
