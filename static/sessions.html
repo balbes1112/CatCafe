@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КотоКафе - Посещение</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-content">
+        <a href="/" class="logo">КотоКафе</a>
+
+        <nav class="navigation">
+            <a href="/">Главная</a>
+            <a href="/cats.html">Наши котики</a>
+            <a href="/sessions.html" class="active">Посещение</a>
+            <a href="/profile.html">Мой кабинет</a>
+        </nav>
+
+        <div class="auth-actions">
+            <span id="current-user" hidden></span>
+
+            <button class="button button-outline" id="login-button">
+                Войти
+            </button>
+
+            <button class="button button-outline" id="logout-button" hidden>
+                Выйти
+            </button>
+        </div>
+    </div>
+</header>
+
+
+<main class="container">
+    <section class="page-heading">
+        <h1>Посещение КотоКафе</h1>
+        <p>Выбери удобное время для встречи с нашими котиками.</p>
+    </section>
+
+    <p id="sessions-message" class="page-message">
+        Загрузка сеансов...
+    </p>
+
+    <section class="sessions-list" id="sessions-list"></section>
+</main>
+
+
+<footer class="footer">
+    <div class="container footer-content">КотоКафе. Место для хорошего настроения.</div>
+</footer>
+
+
+<dialog class="auth-modal" id="auth-modal">
+    <button type="button" class="modal-close" id="modal-close"
+            aria-label="Закрыть">
+        &times;
+    </button>
+
+    <h2 id="auth-title">Вход</h2>
+
+    <p class="modal-description">
+        Добро пожаловать в КотоКафе!
+    </p>
+
+    <form id="auth-form">
+        <div class="form-group">
+            <label for="username">Логин</label>
+            <input type="text" id="username"
+                   placeholder="Введите логин"
+                   autocomplete="username" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Пароль</label>
+            <input type="password" id="password"
+                   placeholder="Введите пароль"
+                   autocomplete="current-password" required>
+        </div>
+
+        <p class="form-error" id="auth-error"></p>
+
+        <button type="submit" class="button" id="auth-submit">
+            Войти
+        </button>
+    </form>
+
+    <button type="button" class="auth-switch" id="auth-switch">
+        Нет аккаунта? Зарегистрироваться
+    </button>
+</dialog>
+
+<script src="/js/auth.js" defer></script>
+<script src="/js/auth.js" defer></script>
+
+</body>
+</html>

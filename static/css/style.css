@@ -421,3 +421,82 @@ main.container {
         font-size: 34px;
     }
 }
+
+/* Сеансы посещения */
+
+.sessions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.session-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.session-date {
+    min-width: 90px;
+    padding: 12px;
+    background: var(--pink-light);
+    border-radius: 12px;
+    text-align: center;
+    color: var(--accent);
+}
+
+.session-day {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+.session-month {
+    font-size: 14px;
+}
+
+.session-info {
+    flex: 1;
+}
+
+.session-info h2 {
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.session-info p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.session-price {
+    font-size: 23px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.message-success {
+    color: #527b58;
+}
+
+.message-error {
+    color: #b34c65;
+}
+
+@media (max-width: 600px) {
+    .session-card {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .session-card .button {
+        width: 100%;
+    }
+}
