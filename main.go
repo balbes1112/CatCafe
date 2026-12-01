@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"os"
 
 	"CatCafe/internal/database"
 	"CatCafe/internal/domain"
@@ -47,6 +48,14 @@ func main() {
 	sessionRepo := repository.NewSessionRepository(db)
 	sessionHandler := handlers.NewSessionHandler(sessionRepo)
 
+	secret := os.Getenv("JWT_SECRET")
+	if len(secret) < 32 {
+		log.Fatal("JWT_SECRET не настроен")
+	}
+
+	userRepo := repository.NewUserRepository(db)
+	authHandler := handlers.NewAuthHandler(userRepo, []byte(secret))
+
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("GET /cats", catHandler.List)
@@ -60,6 +69,8 @@ func main() {
 	mux.HandleFunc("POST /sessions", sessionHandler.Create)
 	mux.HandleFunc("PATCH /sessions/{id}", sessionHandler.Update)
 	mux.HandleFunc("DELETE /sessions/{id}", sessionHandler.Delete)
+
+	mux.HandleFunc("POST /auth/register", authHandler.Register)
 
 	fmt.Println("Сервер запущен на http://localhost:8080")
 
